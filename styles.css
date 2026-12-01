@@ -119,7 +119,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* Cabeçalho de seção */
 .sec-cab { display: grid; gap: var(--s3); margin-bottom: var(--s6); }
-.sec-cab h2, .como h2, .sobre h2, .duvidas h2 { font-size: clamp(1.75rem, 3.8vw, 3rem); line-height: 1.1; letter-spacing: -.02em; }
+.sec-cab h2, .sobre h2, .duvidas h2 { font-size: clamp(1.75rem, 3.8vw, 3rem); line-height: 1.1; letter-spacing: -.02em; }
 .sec-cab p { color: var(--tinta-2); max-width: 52ch; }
 
 /* Situações */
@@ -157,17 +157,6 @@ p { margin: 0; text-wrap: pretty; }
   border-left: 1.6px solid var(--argila); border-bottom: 1.6px solid var(--argila); transform: rotate(-45deg) translateY(-3px);
 }
 .sit__painel .btn { justify-self: start; margin-top: var(--s2); }
-
-/* Como funciona */
-.como { padding: 0 0 var(--sec); }
-.como__grid { display: grid; gap: var(--s6); border-top: 1px solid var(--linha); padding-top: var(--sec); }
-.passos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); counter-reset: p; }
-.passos li { counter-increment: p; display: grid; grid-template-columns: 56px 1fr; gap: 4px var(--s3); }
-.passos li::before {
-  content: counter(p); grid-row: span 2; font: italic 400 2.75rem/1 var(--serif); color: var(--argila);
-}
-.passos h3 { font-size: 1.375rem; line-height: 1.25; }
-.passos p { color: var(--tinta-2); }
 
 /* Sobre */
 .sobre { background: var(--papel-2); padding: var(--sec) 0; }
@@ -231,9 +220,6 @@ p { margin: 0; text-wrap: pretty; }
 @media (min-width: 768px) {
   .wrap { width: min(100% - 64px, var(--max)); }
   .faixa__grid { grid-template-columns: 1.1fr 1fr; align-items: end; gap: var(--s7); }
-  .passos { grid-template-columns: repeat(3, 1fr); }
-  .passos li { grid-template-columns: 1fr; }
-  .passos li::before { grid-row: auto; margin-bottom: 8px; }
   .sobre__grid { grid-template-columns: 5fr 7fr; gap: var(--s7); }
   .rodape__grid { grid-template-columns: 1.2fr 1fr; }
   .rodape { padding-bottom: var(--s6); }
@@ -244,7 +230,6 @@ p { margin: 0; text-wrap: pretty; }
   .hero { padding-top: var(--s6); }
   .hero__grid { grid-template-columns: 7fr 5fr; align-items: center; gap: var(--s7); }
   .sit { grid-template-columns: 5fr 7fr; gap: var(--s7); align-items: start; }
-  .como__grid { grid-template-columns: 4fr 8fr; }
   .duvidas__grid { grid-template-columns: 4fr 8fr; gap: var(--s7); }
 }
 @media (min-width: 1600px) {
@@ -264,3 +249,65 @@ a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: rg
 .faq summary { transition: color .2s; }
 .faq summary:hover { color: var(--argila-2); }
 .rodape__links a:hover { color: #fff; }
+
+/* Videochamada */
+.video {
+  position: relative; overflow: hidden; color: var(--creme); padding: var(--sec) 0;
+  background:
+    radial-gradient(60% 70% at 85% 40%, rgba(162, 72, 43, .45), transparent 70%),
+    linear-gradient(160deg, #2C1E18 0%, var(--cacau) 100%);
+}
+.video__grid { display: grid; gap: var(--s7); align-items: center; }
+.video h2 { font-size: clamp(2.25rem, 6vw, 4.75rem); line-height: 1.02; letter-spacing: -.025em; max-width: 13ch; }
+.video h2 em { color: #E9A27F; }
+.video__sub { margin-top: var(--s4); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--creme-2); max-width: 46ch; }
+.video__passos { list-style: none; margin: var(--s6) 0 var(--s6); padding: 0; display: grid; gap: var(--s4); }
+.video__passos li { display: grid; grid-template-columns: 48px 1fr; gap: var(--s3); align-items: start; }
+.video__passos svg {
+  width: 48px; height: 48px; padding: 12px; border-radius: 50%;
+  background: rgba(243, 234, 223, .08); border: 1px solid rgba(243, 234, 223, .18);
+  fill: none; stroke: #E9A27F; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.video__passos h3 { font: 600 1.0625rem/1.35 var(--sans); color: var(--creme); margin-top: 2px; }
+.video__passos p { color: var(--creme-2); font-size: .9688rem; }
+
+.tela { margin: 0; justify-self: center; width: min(100%, 440px); }
+.tela__janela {
+  position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 5;
+  background: #1E1410; border: 1px solid rgba(243, 234, 223, .16);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 0 10px rgba(243, 234, 223, .04);
+  transition: transform .6s var(--ease);
+}
+
+.tela__janela img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.tela__janela::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(20, 13, 10, .75)); }
+.tela__nome {
+  position: absolute; z-index: 1; left: 16px; bottom: 84px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(20, 13, 10, .6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-size: .8125rem; color: #fff;
+}
+.tela__voce {
+  position: absolute; z-index: 1; top: 16px; right: 16px; width: 30%; aspect-ratio: 3 / 4; border-radius: 14px;
+  display: grid; place-items: end start; padding: 8px 10px; font-size: .75rem; color: var(--cacau); font-weight: 600;
+  background: linear-gradient(160deg, var(--papel), var(--creme-2)); border: 2px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .6);
+}
+.tela__barra { position: absolute; z-index: 1; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 14px; }
+.tela__barra span {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(243, 234, 223, .18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.tela__barra svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tela__barra .tela__sair { background: var(--argila); }
+.tela__sair svg { fill: #fff; stroke: none; }
+.tela figcaption { margin-top: var(--s4); text-align: center; font: italic 400 1.0625rem/1.3 var(--serif); color: var(--creme-2); }
+
+@media (min-width: 768px) {
+  .video__passos { grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s5); }
+}
+@media (min-width: 1024px) {
+  .video__grid { grid-template-columns: 7fr 5fr; gap: var(--s8); }
+  .tela { width: 100%; }
+  .tela__janela { transform: rotate(-1.5deg); }
+  .tela:hover .tela__janela { transform: rotate(0); }
+}
